@@ -1,0 +1,201 @@
+---
+const title = "НОМЕРИКС";
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e18" />
+  <meta name="description" content="Номерикс — коллекционируй редкие автомобильные номера." />
+  <title>{title} — коллекция номеров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{font-family:Manrope,system-ui,sans-serif;color:#f5f7fb;background:#090e18;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#273b60 0,transparent 48%),linear-gradient(180deg,#0b1220,#080c14 80%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(#8ca5c51a 1px,transparent 1px),linear-gradient(90deg,#8ca5c51a 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+    .shell{width:min(920px,100%);margin:auto;padding:28px 17px 54px;position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffe08a,#d78b27);display:grid;place-items:center;box-shadow:0 7px 25px #e6a43b45}
+    .brand-mark svg{width:26px;height:26px;stroke:#182033;fill:none;stroke-width:1.9}
+    h1{font-size:22px;letter-spacing:2px;margin:0;font-weight:900}.subbrand{font-size:9px;letter-spacing:2px;color:#8293ad;font-weight:800;margin-top:2px}
+    .online{font-size:10px;color:#8da0ba;border:1px solid #263650;border-radius:30px;padding:8px 11px;letter-spacing:1px}
+    .hero{text-align:center;margin:24px auto 23px}.kicker{color:#e8b74e;font-size:10px;letter-spacing:3px;font-weight:900}.hero h2{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:10px 0 8px;letter-spacing:-1.8px}.hero p{margin:0;color:#91a1b9;font-size:13px}
+    .tabs{display:flex;gap:7px;background:#0e1726;border:1px solid #202f46;padding:5px;border-radius:15px;margin:0 auto 15px;max-width:510px}
+    .tab{flex:1;background:transparent;border:0;border-radius:10px;color:#8e9db3;padding:11px 6px;font:700 12px Manrope;cursor:pointer;transition:.2s}
+    .tab.active{background:linear-gradient(135deg,#273b5b,#1a2a42);color:white;box-shadow:inset 0 0 0 1px #405b80}
+    .view{display:none}.view.active{display:block;animation:rise .35s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .card{background:linear-gradient(145deg,#17243aee,#101a2aee);border:1px solid #263750;border-radius:22px;padding:20px;margin-bottom:13px;box-shadow:0 16px 45px #0003;position:relative;overflow:hidden}
+    .card:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-120px;top:-135px;background:#5276a31c;pointer-events:none}
+    .label{text-align:center;font-size:9px;letter-spacing:2.5px;color:#8fa1ba;font-weight:900}
+    .plate-stage{display:flex;justify-content:center;align-items:center;padding:35px 0 24px;min-height:151px;perspective:700px}
+    .plate{display:flex;align-items:stretch;background:linear-gradient(180deg,#fff,#e7ebf0);color:#151c27;border:4px solid #c5cbd3;border-radius:10px;box-shadow:0 15px 28px #0007,0 0 0 1px #fff8 inset;min-width:255px;height:82px;overflow:hidden;font-family:Arial,sans-serif;transform:rotateX(8deg);transition:transform .35s,filter .35s}
+    .plate.pop{animation:platePop .62s cubic-bezier(.2,.8,.2,1)}@keyframes platePop{0%{transform:translateY(15px) rotateX(25deg) scale(.86);filter:brightness(1.7)}55%{transform:translateY(-5px) rotateX(-4deg) scale(1.04)}100%{transform:rotateX(8deg) scale(1);filter:none}}
+    .plate-main{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px 0 13px;font-size:42px;font-weight:800;letter-spacing:-2px;white-space:nowrap}.plate-main .letter{font-size:39px}
+    .plate-region{border-left:2px solid #18202b;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 8px;min-width:62px;font-size:22px;font-weight:800;line-height:1.03}.flag{width:24px;height:14px;border:1px solid #b7bec8;margin-top:3px;background:linear-gradient(to bottom,#fff 0 33.3%,#2455a4 33.3% 66.6%,#d63b43 66.6%)}.rus{font-size:9px;letter-spacing:1px;margin-top:2px}
+    .rarity{text-align:center;font-size:12px;font-weight:900;letter-spacing:2px;min-height:19px}.desc{text-align:center;color:#8e9db3;font-size:11px;margin-top:5px;min-height:18px}
+    .generate{width:100%;margin-top:19px;border:0;border-radius:13px;padding:15px;background:linear-gradient(105deg,#f6d47c,#e9a43c);color:#172033;font:900 13px Manrope;letter-spacing:1.1px;cursor:pointer;box-shadow:0 5px 0 #9e6828,0 10px 24px #d9963540;transition:.16s}
+    .generate:hover{filter:brightness(1.08);transform:translateY(-1px)}.generate:active{transform:translateY(3px);box-shadow:0 2px 0 #9e6828}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0b1422;border:1px solid #263750;border-radius:13px;padding:13px 5px;text-align:center}.stat b{display:block;font-size:21px;font-weight:900}.stat span{font-size:9px;color:#8293ab;letter-spacing:1px;font-weight:800}
+    .section-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;letter-spacing:.5px;margin-bottom:14px}.section-head small{font-size:10px;color:#8192aa;font-weight:600;letter-spacing:0}
+    .filters{display:flex;gap:6px;overflow:auto;padding-bottom:12px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid #293b55;background:#0c1625;color:#8fa0b7;border-radius:30px;padding:7px 11px;font:700 10px Manrope;cursor:pointer}.filter.active{background:#314968;color:white;border-color:#58749b}
+    .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{background:linear-gradient(145deg,#101d30,#0c1523);border:1px solid #263750;border-radius:13px;padding:12px 8px;text-align:center;animation:rise .3s ease both}.item .num{font-family:Arial,sans-serif;font-size:19px;font-weight:900;letter-spacing:-.7px;color:#f2f5fa}.item .region{font-size:10px;color:#9eacc0;margin-top:3px}.item small{display:block;font-size:9px;font-weight:900;letter-spacing:1px;margin-top:8px}.item .count{color:#8192aa;font-size:10px;margin-top:3px}
+    .empty{text-align:center;color:#8192aa;padding:28px 8px;font-size:12px;grid-column:1/-1}
+    .achievement{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #263750}.achievement:last-child{border:0}.ach-name{font-size:12px;font-weight:800}.ach-desc{font-size:10px;color:#8495ad;margin-top:3px}.ach-status{font-size:9px;font-weight:900;letter-spacing:1px;color:#e8b74e}.locked{opacity:.42}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#f4f6fb;color:#121a27;padding:11px 17px;border-radius:12px;font-weight:900;font-size:11px;letter-spacing:.5px;opacity:0;transition:.22s;pointer-events:none;box-shadow:0 8px 30px #0008;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+    footer{text-align:center;color:#62738c;font-size:10px;line-height:1.6;margin:15px 8px}
+    @media(min-width:650px){.shell{padding-top:35px}.card{padding:25px}.collection{grid-template-columns:repeat(3,minmax(0,1fr))}.plate{transform:rotateX(8deg) scale(1.08)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 14.5 5.2 8a2 2 0 0 1 1.9-1.4h9.8A2 2 0 0 1 18.8 8l2.2 6.5v3H3z"/><path d="M5 14h14M7 17.5h.01M17 17.5h.01M6 10h12"/></svg>
+        </div>
+        <div><h1>НОМЕРИКС</h1><div class="subbrand">PLATE COLLECTION</div></div>
+      </div>
+      <div class="online">COLLECTOR EDITION</div>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">ТВОЯ КОЛЛЕКЦИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      <h2>Поймай свой <span style="color:#f0bd58">редкий номер</span></h2>
+      <p>Открывай комбинации. Собирай коллекцию. Ищи легенды.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы игры">
+      <button class="tab active" data-tab="play">Генератор</button>
+      <button class="tab" data-tab="collection">Коллекция</button>
+      <button class="tab" data-tab="achievements">Достижения</button>
+    </nav>
+
+    <section id="play" class="view active">
+      <div class="card">
+        <div class="label">НОВЫЙ ЭКЗЕМПЛЯР</div>
+        <div class="plate-stage">
+          <div class="plate" id="plate">
+            <div class="plate-main"><span class="letter">А</span><span>000</span><span class="letter">АА</span></div>
+            <div class="plate-region"><span>77</span><span class="flag"></span><span class="rus">RUS</span></div>
+          </div>
+        </div>
+        <div class="rarity" id="rarity" style="color:#aab8ca">ОЖИДАНИЕ ОТКРЫТИЯ</div>
+        <div class="desc" id="desc">Нажми кнопку, чтобы получить первый номер</div>
+        <button class="generate" id="generate">СГЕНЕРИРОВАТЬ НОМЕР</button>
+      </div>
+      <div class="card">
+        <div class="section-head">СТАТИСТИКА <small>твой игровой прогресс</small></div>
+        <div class="stats">
+          <div class="stat"><b id="total">0</b><span>ОТКРЫТО</span></div>
+          <div class="stat"><b id="unique">0</b><span>УНИКАЛЬНЫХ</span></div>
+          <div class="stat"><b id="best">—</b><span>ЛУЧШАЯ РЕДКОСТЬ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="view">
+      <div class="card">
+        <div class="section-head">МОЯ КОЛЛЕКЦИЯ <small id="colcount">0 номеров</small></div>
+        <div class="filters" id="filters"></div>
+        <div class="collection" id="items"></div>
+      </div>
+    </section>
+
+    <section id="achievements" class="view">
+      <div class="card">
+        <div class="section-head">ДОСТИЖЕНИЯ <small>собери их все</small></div>
+        <div id="achlist"></div>
+      </div>
+    </section>
+
+    <footer>Прогресс сохраняется в браузере на этом устройстве.<br/>Номерикс — игровая коллекция, не база регистрации автомобилей.</footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const letters = 'АВЕКМНОРСТУХ'.split('');
+    const regions = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46','47','48','49','50','51','52','53','54','55','56','57','58','59','60','61','62','63','64','65','66','67','68','69','70','71','72','73','74','75','76','77','78','79','82','86','87','89','90','92','93','94','95','97','99','102','116','123','124','125','134','150','152','154','159','161','163','164','173','174','177','178','186','190','196','199','702','716','750','777','790','797','799'];
+    const tiers = [
+      {name:'ОБЫЧНЫЙ',color:'#aab8ca',weight:650,desc:'Стандартная комбинация'},
+      {name:'НЕОБЫЧНЫЙ',color:'#58c7a2',weight:220,desc:'Не каждый день встречается'},
+      {name:'РЕДКИЙ',color:'#62aaff',weight:90,desc:'Отличное пополнение коллекции'},
+      {name:'ЭПИЧЕСКИЙ',color:'#bd8aff',weight:30,desc:'Очень интересная находка'},
+      {name:'ЛЕГЕНДАРНЫЙ',color:'#f4bd55',weight:9,desc:'По-настоящему редкое выпадение'},
+      {name:'МИФИЧЕСКИЙ',color:'#ff718e',weight:1,desc:'Исключительная находка'}
+    ];
+    let state;
+    try { state = JSON.parse(localStorage.getItem('nomerix_save') || 'null'); } catch { state = null; }
+    if (!state || typeof state !== 'object') state = {total:0,found:{},best:0};
+    let currentFilter = 'Все';
+
+    function save(){ localStorage.setItem('nomerix_save',JSON.stringify(state)); renderStats(); renderAchievements(); }
+    function pickTier(){ let n=Math.random()*1000,s=0; for(let i=0;i<tiers.length;i++){s+=tiers[i].weight;if(n<s)return i;} return 0; }
+    function makeNumber(){
+      const a=letters[Math.random()*letters.length|0], b=letters[Math.random()*letters.length|0], c=letters[Math.random()*letters.length|0];
+      const digits=String(Math.random()*1000|0).padStart(3,'0'), region=regions[Math.random()*regions.length|0];
+      return {key:a+digits+b+c+'-'+region,a,digits,b,c,region};
+    }
+    function showPlate(n){
+      const plate=document.getElementById('plate');
+      plate.innerHTML=`<div class="plate-main"><span class="letter">${n.a}</span><span>${n.digits}</span><span class="letter">${n.b}${n.c}</span></div><div class="plate-region"><span>${n.region}</span><span class="flag"></span><span class="rus">RUS</span></div>`;
+      plate.classList.remove('pop'); void plate.offsetWidth; plate.classList.add('pop');
+    }
+    function generate(){
+      const n=makeNumber(), t=pickTier(), old=state.found[n.key];
+      state.total++;
+      if(old){old.count++;old.tier=Math.max(old.tier,t);} else state.found[n.key]={...n,count:1,tier:t};
+      state.best=Math.max(state.best,t); showPlate(n);
+      const rarity=tiers[t];
+      const r=document.getElementById('rarity'); r.textContent=rarity.name; r.style.color=rarity.color;
+      document.getElementById('desc').textContent=rarity.desc+(old?' · уже есть в коллекции':' · добавлен в коллекцию');
+      save(); renderCollection();
+      if(t>=4) toast(rarity.name+' — невероятная находка');
+    }
+    function renderStats(){
+      const vals=Object.values(state.found);
+      document.getElementById('total').textContent=state.total;
+      document.getElementById('unique').textContent=vals.length;
+      document.getElementById('best').textContent=state.total?tiers[state.best]?.name||'—':'—';
+      document.getElementById('colcount').textContent=vals.length+' номеров';
+    }
+    function renderCollection(){
+      const names=['Все',...tiers.map(x=>x.name)];
+      document.getElementById('filters').innerHTML=names.map(x=>`<button class="filter ${x===currentFilter?'active':''}" data-filter="${x}">${x}</button>`).join('');
+      const arr=Object.values(state.found).filter(x=>currentFilter==='Все'||tiers[x.tier]?.name===currentFilter).sort((a,b)=>b.tier-a.tier||a.key.localeCompare(b.key));
+      document.getElementById('items').innerHTML=arr.length?arr.map(x=>`<div class="item"><div class="num">${x.a} ${x.digits} ${x.b}${x.c}</div><div class="region">${x.region} · RUS</div><small style="color:${tiers[x.tier]?.color||'#aab8ca'}">${tiers[x.tier]?.name||'ОБЫЧНЫЙ'}</small><div class="count">Найден ${x.count} раз</div></div>`).join(''):'<div class="empty">Коллекция пока пуста. Открой первый номер!</div>';
+      document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;renderCollection();});
+    }
+    const goals=[
+      ['Первое открытие','Сгенерируй 1 номер',1],
+      ['Коллекционер I','Собери 10 уникальных номеров',10,'unique'],
+      ['Коллекционер II','Собери 50 уникальных номеров',50,'unique'],
+      ['Коллекционер III','Собери 100 уникальных номеров',100,'unique'],
+      ['Сто попыток','Сгенерируй 100 номеров',100],
+      ['Эпический улов','Найди эпический номер',3,'tier'],
+      ['Легендарный улов','Найди легендарный номер',4,'tier'],
+      ['Мифическая находка','Найди мифический номер',5,'tier']
+    ];
+    function renderAchievements(){
+      const vals=Object.values(state.found);
+      document.getElementById('achlist').innerHTML=goals.map(g=>{
+        const ok=g[3]==='unique'?vals.length>=g[2]:g[3]==='tier'?vals.some(x=>x.tier>=g[2]):state.total>=g[2];
+        return `<div class="achievement ${ok?'':'locked'}"><div><div class="ach-name">${g[0]}</div><div class="ach-desc">${g[1]}</div></div><div class="ach-status">${ok?'ОТКРЫТО':'ЗАКРЫТО'}</div></div>`;
+      }).join('');
+    }
+    document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+      document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+      if(b.dataset.tab==='collection')renderCollection();
+    }));
+    document.getElementById('generate').addEventListener('click',generate);
+    let toastTimer;
+    function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900);}
+    renderStats();renderCollection();renderAchievements();
+  </script>
+</body>
+</html>
